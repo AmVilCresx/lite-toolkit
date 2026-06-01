@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.text.RegexController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="正则表达式测�? styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="正则表达�?" styleClass="tool-label"/>
+        <TextField fx:id="regexInput" HBox.hgrow="ALWAYS" promptText="输入正则表达�?.." styleClass="text-field"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <CheckBox fx:id="globalCheckBox" text="全局匹配 (g)" selected="true"/>
+        <CheckBox fx:id="caseInsensitiveCheckBox" text="忽略大小�?(i)" selected="false"/>
+        <CheckBox fx:id="multilineCheckBox" text="多行模式 (m)" selected="false"/>
+    </HBox>
+
+    <Label text="测试文本" styleClass="input-label"/>
+    <TextArea fx:id="inputArea" prefHeight="150" wrapText="true" promptText="输入要匹配的文本..." styleClass="text-area"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="测试匹配" onAction="#onTest" styleClass="btn-primary"/>
+        <Button text="提取所有匹�? onAction="#onExtract" styleClass="btn-secondary"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+    </HBox>
+
+    <Label text="匹配结果" styleClass="output-label"/>
+    <TextArea fx:id="outputArea" prefHeight="200" wrapText="true" editable="false" promptText="匹配结果..." styleClass="text-area"/>
+</VBox>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.encode.HtmlEscapeController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="HTML 转义" styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="转义" onAction="#onEscape" styleClass="btn-primary"/>
+        <Button text="反转�? onAction="#onUnescape" styleClass="btn-secondary"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+    </HBox>
+
+    <Label text="输入" styleClass="input-label"/>
+    <TextArea fx:id="inputArea" prefHeight="200" wrapText="true" promptText="请输入HTML内容..."/>
+
+    <Label text="输出" styleClass="output-label"/>
+    <TextArea fx:id="outputArea" prefHeight="200" wrapText="true" editable="false" promptText="结果将显示在这里..."/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="复制结果" onAction="#onCopy" styleClass="btn-secondary"/>
+        <Button text="反转输入输出" onAction="#onSwap" styleClass="btn-secondary"/>
+    </HBox>
+</VBox>

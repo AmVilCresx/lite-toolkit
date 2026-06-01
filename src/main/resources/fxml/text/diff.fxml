@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.text.DiffController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="文本差异对比" styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="对比" onAction="#onDiff" styleClass="btn-primary"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+    </HBox>
+
+    <SplitPane dividerPositions="0.5" orientation="HORIZONTAL" VBox.vgrow="ALWAYS">
+        <VBox spacing="5">
+            <Label text="原始文本" styleClass="section-title"/>
+            <TextArea fx:id="leftArea" prefHeight="300" wrapText="true" promptText="原始文本..." styleClass="text-area"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="对比文本" styleClass="section-title"/>
+            <TextArea fx:id="rightArea" prefHeight="300" wrapText="true" promptText="对比文本..." styleClass="text-area"/>
+        </VBox>
+    </SplitPane>
+
+    <Label text="对比结果" styleClass="section-title"/>
+    <TextArea fx:id="outputArea" prefHeight="200" wrapText="true" editable="false" promptText="差异结果..." styleClass="text-area"/>
+</VBox>

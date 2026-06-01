@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.convert.ColorController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="颜色转换" styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="输入颜色�?" styleClass="tool-label"/>
+        <TextField fx:id="colorInput" HBox.hgrow="ALWAYS" promptText="#FF5733 �?rgb(255,87,51) �?hsb(11,80,100)..." styleClass="text-field"/>
+        <Button text="转换" onAction="#onConvert" styleClass="btn-primary"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+    </HBox>
+
+    <Separator/>
+
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox spacing="5" alignment="CENTER">
+            <StackPane>
+                <Rectangle fx:id="colorPreview" width="200" height="100" styleClass="tool-card"/>
+            </StackPane>
+            <Label text="预览" styleClass="tool-label"/>
+        </VBox>
+
+        <VBox spacing="8" VBox.vgrow="ALWAYS">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="HEX:" styleClass="tool-label"/>
+                <TextField fx:id="hexOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="RGB:" styleClass="tool-label"/>
+                <TextField fx:id="rgbOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="HSL:" styleClass="tool-label"/>
+                <TextField fx:id="hslOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="HSB:" styleClass="tool-label"/>
+                <TextField fx:id="hsbOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="JavaFX:" styleClass="tool-label"/>
+                <TextField fx:id="javafxOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.text.WordCountController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="字数统计" styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="统计" onAction="#onCount" styleClass="btn-primary"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+    </HBox>
+
+    <Label text="输入" styleClass="input-label"/>
+    <TextArea fx:id="inputArea" prefHeight="250" wrapText="true" promptText="请输入文本内�?.." styleClass="text-area"/>
+
+    <Label text="统计结果" styleClass="output-label"/>
+    <TextArea fx:id="outputArea" prefHeight="150" wrapText="true" editable="false" promptText="统计结果..." styleClass="text-area"/>
+</VBox>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.toolkit.app.controller.SettingsController"
+           fx:id="root">
+    <VBox prefWidth="420" prefHeight="420" spacing="16" styleClass="settings-dialog">
+        <padding>
+            <Insets top="25" right="25" bottom="25" left="25"/>
+        </padding>
+
+        <Label text="设置" styleClass="settings-title"/>
+        <Separator/>
+
+        <Label text="主题" styleClass="settings-label"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="浅色" fx:id="lightBtn" onAction="#onLightTheme" styleClass="theme-btn"/>
+            <Button text="深色" fx:id="darkBtn" onAction="#onDarkTheme" styleClass="theme-btn"/>
+        </HBox>
+
+        <Label text="主题�? styleClass="settings-label"/>
+        <HBox spacing="8" alignment="CENTER_LEFT" fx:id="colorBox"/>
+
+        <Label text="菜单字号" styleClass="settings-label"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Slider fx:id="fontSizeSlider" min="12" max="20" value="14" showTickLabels="true" showTickMarks="true" blockIncrement="1" prefWidth="280"/>
+            <Label fx:id="fontSizeLabel" text="14px"/>
+        </HBox>
+
+        <Separator/>
+        <HBox alignment="CENTER_RIGHT">
+            <Button text="关闭" onAction="#onClose" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+</StackPane>

@@ -1,0 +1,32 @@
+# Maven 构建输出
+target/
+
+# 日志文件
+logs/
+*.log
+
+# IDE 配置
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 编译输出
+*.class
+
+# 包文件
+*.jar
+*.war
+*.ear
+
+# 临时文件
+*.tmp
+*.bak
+
+.git/*

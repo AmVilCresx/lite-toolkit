@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.time.TimestampController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="时间戳转�? styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="获取当前时间�? onAction="#onGetCurrentTimestamp" styleClass="btn-primary"/>
+        <Label text="精度:" styleClass="tool-label"/>
+        <ComboBox fx:id="precisionCombo" prefWidth="100"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="时间�?�?日期" styleClass="section-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="timestampInput" HBox.hgrow="ALWAYS" promptText="输入时间�?.." styleClass="text-field"/>
+        <Button text="转换" onAction="#onTimestampToDate" styleClass="btn-primary"/>
+    </HBox>
+    <TextArea fx:id="dateOutput" prefHeight="60" wrapText="true" editable="false" promptText="日期结果..." styleClass="text-area"/>
+
+    <Separator/>
+
+    <Label text="日期 �?时间�? styleClass="section-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="dateInput" HBox.hgrow="ALWAYS" promptText="输入日期 (yyyy-MM-dd HH:mm:ss)..." styleClass="text-field"/>
+        <Button text="转换" onAction="#onDateToTimestamp" styleClass="btn-primary"/>
+    </HBox>
+    <TextArea fx:id="timestampOutput" prefHeight="60" wrapText="true" editable="false" promptText="时间戳结�?.." styleClass="text-area"/>
+</VBox>

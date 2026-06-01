@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.toolkit.app.controller.MainController"
+            styleClass="root-pane">
+
+    <left>
+        <VBox prefWidth="220" styleClass="nav-sidebar">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Lite Toolkit" styleClass="app-title" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="themeToggle" text="&#xf185;" onAction="#onToggleTheme" styleClass="theme-toggle"/>
+            </HBox>
+            <Separator/>
+            <TreeView fx:id="navTree" VBox.vgrow="ALWAYS" styleClass="nav-tree"/>
+            <Separator/>
+            <HBox alignment="CENTER_LEFT" spacing="8" styleClass="settings-bar">
+                <Button fx:id="settingsBtn" text="&#xf013;" onAction="#onOpenSettings" styleClass="settings-btn"/>
+                <Label text="设置" styleClass="settings-label"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox>
+            <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS" styleClass="content-area">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <Label text="�?请选择工具" styleClass="placeholder-text"/>
+            </StackPane>
+            <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="5" right="15" bottom="5" left="15"/>
+                </padding>
+                <Label fx:id="statusLabel" text="Ready" styleClass="status-text"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,288 @@
+/* ========== Root ========== */
+.root-pane {
+    -fx-background-color: #1e1e2e;
+}
+
+/* ========== Navigation Sidebar ========== */
+.nav-sidebar {
+    -fx-background-color: #181825;
+    -fx-border-color: #313244;
+    -fx-border-width: 0 1 0 0;
+}
+
+.app-title {
+    -fx-text-fill: #cdd6f4;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-text-fill: #6c7086;
+    -fx-font-size: 12px;
+    -fx-padding: 0 0 8 0;
+}
+
+.nav-tree {
+    -fx-background-color: transparent;
+    -fx-font-size: 14px;
+}
+
+.nav-tree .tree-cell {
+    -fx-text-fill: #cdd6f4;
+    -fx-background-color: transparent;
+    -fx-padding: 6 10;
+    -fx-font-size: 14px;
+    -fx-font-family: "Font Awesome 6 Free";
+}
+
+.nav-tree .tree-cell:hover {
+    -fx-background-color: #363849;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 6, 0, 0, 2);
+}
+
+.nav-tree .tree-cell:selected {
+    -fx-background-color: #2a3a5c;
+    -fx-text-fill: #89b4fa;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(137,180,250,0.3), 8, 0, 0, 2);
+}
+
+.nav-tree .tree-cell:expanded {
+    -fx-font-weight: bold;
+    -fx-text-fill: #f5c2e7;
+}
+
+.nav-tree .tree-cell:expanded > .tree-disclosure-arrow {
+    -fx-background-color: #f5c2e7;
+}
+
+.tree-category {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f5c2e7;
+    -fx-padding: 4 10;
+}
+
+.tree-item-card {
+    -fx-background-color: #2a2c3c;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12 6 20;
+    -fx-border-color: #3a3c4c;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+.tree-item-card:hover {
+    -fx-background-color: #3a3c5c;
+}
+
+/* ========== Content Area ========== */
+.content-area {
+    -fx-background-color: #1e1e2e;
+}
+
+.placeholder-text {
+    -fx-text-fill: #6c7086;
+    -fx-font-size: 16px;
+}
+
+/* ========== Status Bar ========== */
+.status-bar {
+    -fx-background-color: #181825;
+    -fx-border-color: #313244;
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-text {
+    -fx-text-fill: #a6adc8;
+    -fx-font-size: 12px;
+}
+
+/* ========== Tool Card Style ========== */
+.tool-card {
+    -fx-background-color: #1e1e2e;
+    -fx-background-radius: 12;
+    -fx-border-color: #313244;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+}
+
+.tool-title {
+    -fx-text-fill: #cdd6f4;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 10 0;
+}
+
+.tool-label {
+    -fx-text-fill: #a6adc8;
+    -fx-font-size: 13px;
+}
+
+/* ========== Buttons ========== */
+.btn-primary {
+    -fx-background-color: #89b4fa;
+    -fx-text-fill: #1e1e2e;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 20;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #74c7ec;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #89dceb;
+}
+
+.btn-secondary {
+    -fx-background-color: #45475a;
+    -fx-text-fill: #cdd6f4;
+    -fx-background-radius: 8;
+    -fx-padding: 8 20;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #585b70;
+}
+
+.btn-danger {
+    -fx-background-color: #f38ba8;
+    -fx-text-fill: #1e1e2e;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 20;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #eba0ac;
+}
+
+/* ========== Text Area ========== */
+.text-area, .text-field {
+    -fx-background-color: #11111b;
+    -fx-text-fill: #cdd6f4;
+    -fx-border-color: #313244;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 13px;
+    -fx-padding: 10;
+}
+
+.text-area:focused, .text-field:focused {
+    -fx-border-color: #89b4fa;
+}
+
+.text-area .content, .text-field {
+    -fx-background-color: #11111b;
+}
+
+/* ========== ScrollPane ========== */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #45475a;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #585b70;
+}
+
+/* ========== Separator ========== */
+.separator .line {
+    -fx-border-color: #313244;
+}
+
+/* ========== Tab Pane ========== */
+.tab-pane .tab-header-background {
+    -fx-background-color: #181825;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #313244;
+}
+
+.tab-pane .tab-label {
+    -fx-text-fill: #cdd6f4;
+}
+
+.tab .tab-container {
+    -fx-background-color: #313244;
+}
+
+/* ========== ChoiceBox / ComboBox ========== */
+.choice-box, .combo-box {
+    -fx-background-color: #313244;
+    -fx-border-color: #45475a;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.choice-box .label, .combo-box .label {
+    -fx-text-fill: #cdd6f4;
+}
+
+/* ========== CheckBox ========== */
+.check-box .text {
+    -fx-text-fill: #cdd6f4;
+}
+
+/* ========== Tool-specific layout ========== */
+.tool-section {
+    -fx-padding: 0 0 15 0;
+}
+
+.section-title {
+    -fx-text-fill: #f5c2e7;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 8 0;
+}
+
+.input-label {
+    -fx-text-fill: #a6adc8;
+    -fx-font-size: 12px;
+    -fx-padding: 0 0 4 0;
+}
+
+.output-label {
+    -fx-text-fill: #a6adc8;
+    -fx-font-size: 12px;
+    -fx-padding: 0 0 4 0;
+}
+
+/* ========== Theme Toggle Button ========== */
+.theme-toggle {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cdd6f4;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-padding: 5 10;
+}
+
+.theme-toggle:hover {
+    -fx-background-color: #313244;
+    -fx-background-radius: 6;
+}

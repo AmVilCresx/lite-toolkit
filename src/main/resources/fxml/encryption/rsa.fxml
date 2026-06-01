@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.encryption.RsaController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="RSA 加解�? styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="生成密钥�? onAction="#onGenerateKeys" styleClass="btn-primary"/>
+        <Label text="密钥长度:" styleClass="tool-label"/>
+        <ComboBox fx:id="keySizeCombo" prefWidth="80"/>
+    </HBox>
+
+    <SplitPane dividerPositions="0.5" orientation="HORIZONTAL" VBox.vgrow="ALWAYS">
+        <VBox spacing="5">
+            <Label text="公钥" styleClass="section-title"/>
+            <TextArea fx:id="publicKeyArea" prefHeight="120" wrapText="true" promptText="公钥内容..." styleClass="text-area"/>
+            <Label text="私钥" styleClass="section-title"/>
+            <TextArea fx:id="privateKeyArea" prefHeight="120" wrapText="true" promptText="私钥内容..." styleClass="text-area"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="输入" styleClass="section-title"/>
+            <TextArea fx:id="inputArea" prefHeight="150" wrapText="true" promptText="请输入要加密/解密的内�?.." styleClass="text-area"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="加密" onAction="#onEncrypt" styleClass="btn-primary"/>
+                <Button text="解密" onAction="#onDecrypt" styleClass="btn-secondary"/>
+                <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+            </HBox>
+            <Label text="输出" styleClass="section-title"/>
+            <TextArea fx:id="outputArea" prefHeight="150" wrapText="true" editable="false" promptText="结果将显示在这里..." styleClass="text-area"/>
+            <Button text="复制结果" onAction="#onCopy" styleClass="btn-secondary"/>
+        </VBox>
+    </SplitPane>
+</VBox>

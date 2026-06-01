@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.image.ImageBase64Controller"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="图片�?Base64" styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="选择图片" onAction="#onSelectFile" styleClass="btn-primary"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Label fx:id="filePathLabel" text="未选择文件" styleClass="tool-label"/>
+    </HBox>
+
+    <Label text="Base64 输出" styleClass="output-label"/>
+    <TextArea fx:id="outputArea" prefHeight="400" wrapText="true" editable="false" promptText="图片的Base64编码..." styleClass="text-area"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="复制结果" onAction="#onCopy" styleClass="btn-secondary"/>
+        <Button text="添加 Data URI 前缀" onAction="#onAddPrefix" styleClass="btn-secondary"/>
+    </HBox>
+</VBox>

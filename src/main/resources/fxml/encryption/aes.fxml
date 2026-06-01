@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.encryption.AesController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="AES 加解�? styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="密钥 (16/24/32字节):" styleClass="tool-label"/>
+        <TextField fx:id="keyField" prefWidth="300" promptText="输入密钥..." styleClass="text-field"/>
+        <Button text="随机生成密钥" onAction="#onGenerateKey" styleClass="btn-secondary"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="模式:" styleClass="tool-label"/>
+        <ComboBox fx:id="modeCombo" prefWidth="120"/>
+    </HBox>
+
+    <Label text="输入" styleClass="input-label"/>
+    <TextArea fx:id="inputArea" prefHeight="180" wrapText="true" promptText="请输入要加密/解密的内�?.." styleClass="text-area"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="加密" onAction="#onEncrypt" styleClass="btn-primary"/>
+        <Button text="解密" onAction="#onDecrypt" styleClass="btn-secondary"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+    </HBox>
+
+    <Label text="输出" styleClass="output-label"/>
+    <TextArea fx:id="outputArea" prefHeight="180" wrapText="true" editable="false" promptText="结果将显示在这里..." styleClass="text-area"/>
+
+    <Button text="复制结果" onAction="#onCopy" styleClass="btn-secondary"/>
+</VBox>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.text.RandomStringController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="随机字符�? styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="长度:" styleClass="tool-label"/>
+        <TextField fx:id="lengthField" prefWidth="80" text="16" styleClass="text-field"/>
+        <CheckBox fx:id="upperCaseCheckBox" text="包含大写" selected="true"/>
+        <CheckBox fx:id="lowerCaseCheckBox" text="包含小写" selected="true"/>
+        <CheckBox fx:id="digitCheckBox" text="包含数字" selected="true"/>
+        <Button text="生成" onAction="#onGenerate" styleClass="btn-primary"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+    </HBox>
+
+    <Label text="输出" styleClass="output-label"/>
+    <TextArea fx:id="outputArea" prefHeight="200" wrapText="true" editable="false" promptText="随机字符�?.." styleClass="text-area"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="复制结果" onAction="#onCopy" styleClass="btn-secondary"/>
+        <Button text="再次生成" onAction="#onGenerate" styleClass="btn-secondary"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.hash.HmacController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="HMAC" styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="算法:" styleClass="tool-label"/>
+        <ComboBox fx:id="algorithmCombo" prefWidth="120"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="密钥:" styleClass="tool-label"/>
+        <TextField fx:id="keyField" HBox.hgrow="ALWAYS" promptText="输入密钥..." styleClass="text-field"/>
+    </HBox>
+
+    <Label text="输入" styleClass="input-label"/>
+    <TextArea fx:id="inputArea" prefHeight="180" wrapText="true" promptText="请输入要计算HMAC的内�?.." styleClass="text-area"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="计算" onAction="#onCalculate" styleClass="btn-primary"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+    </HBox>
+
+    <Label text="输出" styleClass="output-label"/>
+    <TextArea fx:id="outputArea" prefHeight="100" wrapText="true" editable="false" promptText="HMAC结果..." styleClass="text-area"/>
+
+    <Button text="复制结果" onAction="#onCopy" styleClass="btn-secondary"/>
+</VBox>

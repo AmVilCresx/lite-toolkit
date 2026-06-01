@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.text.UuidController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="UUID 生成" styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="生成 UUID" onAction="#onGenerate" styleClass="btn-primary"/>
+        <CheckBox fx:id="simpleCheckBox" text="无连字符" selected="false"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Label text="生成次数:" styleClass="tool-label"/>
+        <TextField fx:id="countField" prefWidth="60" text="1" styleClass="text-field"/>
+    </HBox>
+
+    <Label text="输出" styleClass="output-label"/>
+    <TextArea fx:id="outputArea" prefHeight="300" wrapText="true" editable="false" promptText="UUID..." styleClass="text-area"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="复制结果" onAction="#onCopy" styleClass="btn-secondary"/>
+    </HBox>
+</VBox>
