@@ -1,14 +1,17 @@
 package com.toolkit.app.controller;
 
+import com.toolkit.app.util.UserPreferences;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.stage.DirectoryChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.util.Arrays;
 import java.util.List;
 
@@ -20,6 +23,7 @@ public class SettingsController {
     @FXML private StackPane root;
     @FXML private Slider fontSizeSlider;
     @FXML private Label fontSizeLabel;
+    @FXML private TextField configDirField;
 
     private String selectedColor;
     private int fontSize;
@@ -31,9 +35,9 @@ public class SettingsController {
 
     @FXML
     public void initialize() {
-        selectedColor = System.getProperty("lite-toolkit.accent", "#1a73e8");
-        fontSize = Integer.parseInt(System.getProperty("lite-toolkit.fontsize", "14"));
-        boolean isDark = "dark".equals(System.getProperty("lite-toolkit.theme", "light"));
+        selectedColor = UserPreferences.get(UserPreferences.KEY_ACCENT, "#1a73e8");
+        fontSize = Integer.parseInt(UserPreferences.get(UserPreferences.KEY_FONT_SIZE, "14"));
+        boolean isDark = "dark".equals(UserPreferences.get(UserPreferences.KEY_THEME, "light"));
         updateThemeButtons(isDark);
         buildColorButtons();
 
@@ -42,9 +46,11 @@ public class SettingsController {
         fontSizeSlider.valueProperty().addListener((obs, old, val) -> {
             fontSize = val.intValue();
             fontSizeLabel.setText(fontSize + "px");
-            System.setProperty("lite-toolkit.fontsize", String.valueOf(fontSize));
+            UserPreferences.put(UserPreferences.KEY_FONT_SIZE, String.valueOf(fontSize));
             if (onThemeChanged != null) onThemeChanged.run();
         });
+
+        configDirField.setText(UserPreferences.getConfigDirString());
     }
 
     private void buildColorButtons() {
@@ -98,7 +104,7 @@ public class SettingsController {
 
     private void selectColor(String c) {
         selectedColor = c;
-        System.setProperty("lite-toolkit.accent", c);
+        UserPreferences.put(UserPreferences.KEY_ACCENT, c);
         buildColorButtons();
         if (onThemeChanged != null) onThemeChanged.run();
     }
@@ -117,14 +123,14 @@ public class SettingsController {
 
     @FXML
     public void onLightTheme() {
-        System.setProperty("lite-toolkit.theme", "light");
+        UserPreferences.put(UserPreferences.KEY_THEME, "light");
         updateThemeButtons(false);
         if (onThemeChanged != null) onThemeChanged.run();
     }
 
     @FXML
     public void onDarkTheme() {
-        System.setProperty("lite-toolkit.theme", "dark");
+        UserPreferences.put(UserPreferences.KEY_THEME, "dark");
         updateThemeButtons(true);
         if (onThemeChanged != null) onThemeChanged.run();
     }
@@ -139,6 +145,44 @@ public class SettingsController {
     }
 
     @FXML
+    public void onBrowseConfigDir() {
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setTitle("选择配置目录");
+        File current = new File(configDirField.getText());
+        if (current.exists() || current.getParentFile() != null) {
+            File seed = current.exists() ? current : current.getParentFile();
+            if (seed != null) chooser.setInitialDirectory(seed);
+        }
+        File picked = chooser.showDialog(root.getScene().getWindow());
+        if (picked != null) {
+            configDirField.setText(picked.getAbsolutePath());
+        }
+    }
+
+    @FXML
+    public void onApplyConfigDir() {
+        String raw = configDirField.getText();
+        if (raw == null || raw.isBlank()) {
+            showAlert("路径无效", "请输入配置目录的绝对路径。");
+            return;
+        }
+        if (UserPreferences.setConfigDir(raw)) {
+            configDirField.setText(UserPreferences.getConfigDirString());
+            showInfo("已应用", "配置目录已切换至：\n" + UserPreferences.getConfigDirString()
+                    + "\n\n旧位置已同步写入，下次启动仍可恢复。");
+        } else {
+            showAlert("路径无效", "无法解析该路径，请检查格式或权限。");
+        }
+    }
+
+    @FXML
+    public void onResetConfigDir() {
+        UserPreferences.resetConfigDir();
+        configDirField.setText(UserPreferences.getConfigDirString());
+        showInfo("已重置", "配置目录已恢复为默认：\n" + UserPreferences.getConfigDirString());
+    }
+
+    @FXML
     public void onClose() {
         Stage stage = (Stage) root.getScene().getWindow();
         stage.close();
@@ -146,5 +190,23 @@ public class SettingsController {
 
     public void setOnThemeChanged(Runnable callback) {
         this.onThemeChanged = callback;
+    }
+
+    private void showAlert(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.initOwner(root.getScene().getWindow());
+        alert.showAndWait();
+    }
+
+    private void showInfo(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.initOwner(root.getScene().getWindow());
+        alert.showAndWait();
     }
 }

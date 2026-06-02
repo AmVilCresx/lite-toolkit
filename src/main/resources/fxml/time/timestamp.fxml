@@ -1,34 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.toolkit.app.controller.time.TimestampController"
-      styleClass="tool-card" spacing="10">
+      styleClass="tool-card" spacing="16">
 
-    <Label text="时间戳转�? styleClass="tool-title"/>
+    <Label text="时间戳转换" styleClass="tool-title"/>
 
-    <HBox spacing="10" alignment="CENTER_LEFT">
-        <Button text="获取当前时间�? onAction="#onGetCurrentTimestamp" styleClass="btn-primary"/>
-        <Label text="精度:" styleClass="tool-label"/>
-        <ComboBox fx:id="precisionCombo" prefWidth="100"/>
-    </HBox>
+    <!-- 当前时间戳 -->
+    <VBox spacing="8" styleClass="tool-card" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0;">
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+        <Label text="当前时间戳" styleClass="section-title"/>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label fx:id="currentTsLabel" text="" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <Label fx:id="currentTsUnit" text="秒" style="-fx-font-size: 14px; -fx-text-fill: #666;"/>
+        </HBox>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="切换单位" onAction="#onSwitchUnit" styleClass="btn-secondary"/>
+            <Button text="复制" onAction="#onCopyCurrent" styleClass="btn-secondary"/>
+            <Button fx:id="toggleBtn" text="停止" onAction="#onToggleTimer" styleClass="btn-danger"/>
+        </HBox>
+    </VBox>
 
     <Separator/>
 
-    <Label text="时间�?�?日期" styleClass="section-title"/>
-    <HBox spacing="10" alignment="CENTER_LEFT">
-        <TextField fx:id="timestampInput" HBox.hgrow="ALWAYS" promptText="输入时间�?.." styleClass="text-field"/>
-        <Button text="转换" onAction="#onTimestampToDate" styleClass="btn-primary"/>
-    </HBox>
-    <TextArea fx:id="dateOutput" prefHeight="60" wrapText="true" editable="false" promptText="日期结果..." styleClass="text-area"/>
+    <!-- 转换区域 -->
+    <VBox spacing="12">
+        <!-- 时间戳转日期时间 -->
+        <VBox spacing="8" styleClass="tool-card" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0;">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            <Label text="时间戳转日期时间" styleClass="section-title"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="tsInput" prefWidth="200" promptText="时间戳"/>
+                <ComboBox fx:id="tsUnitCombo" prefWidth="90"/>
+                <Button text="转换" onAction="#onTimestampToDate" styleClass="btn-primary"/>
+                <TextField fx:id="dateOutput" prefWidth="200" editable="false" promptText="转换结果"/>
+                <ComboBox fx:id="tsTzCombo" prefWidth="150"/>
+            </HBox>
+        </VBox>
 
-    <Separator/>
-
-    <Label text="日期 �?时间�? styleClass="section-title"/>
-    <HBox spacing="10" alignment="CENTER_LEFT">
-        <TextField fx:id="dateInput" HBox.hgrow="ALWAYS" promptText="输入日期 (yyyy-MM-dd HH:mm:ss)..." styleClass="text-field"/>
-        <Button text="转换" onAction="#onDateToTimestamp" styleClass="btn-primary"/>
-    </HBox>
-    <TextArea fx:id="timestampOutput" prefHeight="60" wrapText="true" editable="false" promptText="时间戳结�?.." styleClass="text-area"/>
+        <!-- 日期时间转时间戳 -->
+        <VBox spacing="8" styleClass="tool-card" style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0;">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            <Label text="日期时间转时间戳" styleClass="section-title"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="dateInput" prefWidth="200" promptText="yyyy-MM-dd HH:mm:ss"/>
+                <ComboBox fx:id="dateTzCombo" prefWidth="150"/>
+                <Button text="转换" onAction="#onDateToTimestamp" styleClass="btn-primary"/>
+                <TextField fx:id="tsOutput" prefWidth="200" editable="false" promptText="转换结果"/>
+                <ComboBox fx:id="dateUnitCombo" prefWidth="90"/>
+            </HBox>
+        </VBox>
+    </VBox>
 </VBox>

@@ -14,8 +14,8 @@
     </HBox>
 
     <Label text="输入" styleClass="input-label"/>
-    <TextArea fx:id="inputArea" prefHeight="250" wrapText="true" promptText="请输入文本内�?.." styleClass="text-area"/>
+    <TextArea fx:id="inputArea" prefHeight="250" wrapText="true" promptText="请输入文本内容..."/>
 
     <Label text="统计结果" styleClass="output-label"/>
-    <TextArea fx:id="outputArea" prefHeight="150" wrapText="true" editable="false" promptText="统计结果..." styleClass="text-area"/>
+    <TextArea fx:id="outputArea" prefHeight="150" wrapText="true" editable="false" promptText="统计结果..."/>
 </VBox>

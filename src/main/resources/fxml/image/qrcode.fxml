@@ -7,18 +7,18 @@
       fx:controller="com.toolkit.app.controller.image.QrCodeController"
       styleClass="tool-card" spacing="10">
 
-    <Label text="二维码生�? styleClass="tool-title"/>
+    <Label text="二维码生成" styleClass="tool-title"/>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="尺寸:" styleClass="tool-label"/>
         <TextField fx:id="sizeField" prefWidth="80" text="300" styleClass="text-field"/>
-        <Button text="生成二维�? onAction="#onGenerate" styleClass="btn-primary"/>
+        <Button text="生成二维码" onAction="#onGenerate" styleClass="btn-primary"/>
         <Button text="保存图片" onAction="#onSave" styleClass="btn-secondary"/>
         <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
     </HBox>
 
     <Label text="输入内容" styleClass="input-label"/>
-    <TextArea fx:id="inputArea" prefHeight="150" wrapText="true" promptText="请输入要生成二维码的内容..." styleClass="text-area"/>
+    <TextArea fx:id="inputArea" prefHeight="150" wrapText="true" promptText="请输入要生成二维码的内容..."/>
 
     <Label text="预览" styleClass="output-label"/>
     <StackPane prefHeight="320" styleClass="tool-card" alignment="CENTER">

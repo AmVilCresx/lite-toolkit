@@ -6,11 +6,11 @@
       fx:controller="com.toolkit.app.controller.encode.UnicodeController"
       styleClass="tool-card" spacing="10">
 
-    <Label text="Unicode 编解�? styleClass="tool-title"/>
+    <Label text="Unicode 编解码" styleClass="tool-title"/>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Button text="编码 (中文→Unicode)" onAction="#onEncode" styleClass="btn-primary"/>
-        <Button text="解码 (Unicode→中�?" onAction="#onDecode" styleClass="btn-secondary"/>
+        <Button text="解码 (Unicode→中文)" onAction="#onDecode" styleClass="btn-secondary"/>
         <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
     </HBox>
 

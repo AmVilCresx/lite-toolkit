@@ -6,7 +6,7 @@
       fx:controller="com.toolkit.app.controller.image.ImageBase64Controller"
       styleClass="tool-card" spacing="10">
 
-    <Label text="图片�?Base64" styleClass="tool-title"/>
+    <Label text="图片转Base64" styleClass="tool-title"/>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Button text="选择图片" onAction="#onSelectFile" styleClass="btn-primary"/>
@@ -16,7 +16,7 @@
     </HBox>
 
     <Label text="Base64 输出" styleClass="output-label"/>
-    <TextArea fx:id="outputArea" prefHeight="400" wrapText="true" editable="false" promptText="图片的Base64编码..." styleClass="text-area"/>
+    <TextArea fx:id="outputArea" prefHeight="400" wrapText="true" editable="false" promptText="图片的Base64编码..."/>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Button text="复制结果" onAction="#onCopy" styleClass="btn-secondary"/>

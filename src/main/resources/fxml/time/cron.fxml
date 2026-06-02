@@ -6,19 +6,19 @@
       fx:controller="com.toolkit.app.controller.time.CronController"
       styleClass="tool-card" spacing="10">
 
-    <Label text="Cron 表达式解�? styleClass="tool-title"/>
+    <Label text="Cron 表达式解析" styleClass="tool-title"/>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="Cron表达�?" styleClass="tool-label"/>
-        <TextField fx:id="cronInput" HBox.hgrow="ALWAYS" promptText="例如: 0 0 12 * * ? (每天12�?" styleClass="text-field"/>
+        <Label text="Cron表达式:" styleClass="tool-label"/>
+        <TextField fx:id="cronInput" HBox.hgrow="ALWAYS" promptText="例如: 0 0 12 * * ? (每天12点)"/>
         <Button text="解析" onAction="#onParse" styleClass="btn-primary"/>
         <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
     </HBox>
 
     <Label text="常用示例" styleClass="section-title"/>
-    <TextArea fx:id="examplesArea" prefHeight="120" wrapText="true" editable="false" styleClass="text-area"
-              text="�?�? 0/5 * * * * ?&#10;每分�? 0 * * * * ?&#10;每小�? 0 0 * * * ?&#10;每天零点: 0 0 0 * * ?&#10;每周一: 0 0 0 ? * MON&#10;每月1�? 0 0 0 1 * ?"/>
+    <TextArea fx:id="examplesArea" prefHeight="120" wrapText="true" editable="false"
+              text="每5分钟: 0/5 * * * * ?&#10;每分钟: 0 * * * * ?&#10;每小时: 0 0 * * * ?&#10;每天零点: 0 0 0 * * ?&#10;每周一: 0 0 0 ? * MON&#10;每月1号: 0 0 0 1 * ?"/>
 
     <Label text="解析结果" styleClass="section-title"/>
-    <TextArea fx:id="outputArea" prefHeight="200" wrapText="true" editable="false" promptText="解析结果..." styleClass="text-area"/>
+    <TextArea fx:id="outputArea" prefHeight="200" wrapText="true" editable="false" promptText="解析结果..."/>
 </VBox>

@@ -10,7 +10,7 @@
     -fx-padding: 8 10; -fx-font-weight: bold;
     -fx-background-radius: 8; -fx-cursor: hand;
 }
-.nav-tree .tree-cell:hover {
+.nav-tree .tree-cell:filled:hover {
     -fx-background-color: derive(-fx-accent, 85%);
 }
 .nav-tree .tree-cell:selected {
@@ -59,4 +59,12 @@
 .settings-dialog { -fx-background-color: #ffffff; -fx-padding: 25; }
 .settings-title { -fx-text-fill: #333; -fx-font-size: 18px; -fx-font-weight: bold; }
 .settings-label { -fx-text-fill: #333; -fx-font-size: 14px; -fx-font-weight: bold; }
+.settings-hint { -fx-text-fill: #777; -fx-font-size: 11px; -fx-padding: -4 0 4 0; }
 .theme-btn { -fx-background-radius: 6; -fx-padding: 6 16; -fx-cursor: hand; }
+
+/* 语法高亮 */
+.keyword { -fx-fill: #7c3aed; -fx-font-weight: bold; }
+.string { -fx-fill: #059669; }
+.comment { -fx-fill: #9ca3af; -fx-font-style: italic; }
+.number { -fx-fill: #d97706; }
+.annotation { -fx-fill: #2563eb; }

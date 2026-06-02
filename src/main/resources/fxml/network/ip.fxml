@@ -12,7 +12,7 @@
 
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="IP地址:" styleClass="tool-label"/>
-        <TextField fx:id="ipInput" HBox.hgrow="ALWAYS" promptText="例如: 192.168.1.1" styleClass="text-field"/>
+        <TextField fx:id="ipInput" HBox.hgrow="ALWAYS" promptText="例如: 192.168.1.1"/>
         <Button text="转换" onAction="#onConvert" styleClass="btn-primary"/>
         <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
     </HBox>
@@ -21,23 +21,23 @@
 
     <Label text="转换结果" styleClass="section-title"/>
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="十进�?" styleClass="tool-label"/>
-        <TextField fx:id="decOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <Label text="十进制:" styleClass="tool-label"/>
+        <TextField fx:id="decOutput" HBox.hgrow="ALWAYS" editable="false"/>
         <Button text="复制" onAction="#onCopyDec" styleClass="btn-secondary"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="二进�?" styleClass="tool-label"/>
-        <TextField fx:id="binOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <Label text="二进制:" styleClass="tool-label"/>
+        <TextField fx:id="binOutput" HBox.hgrow="ALWAYS" editable="false"/>
         <Button text="复制" onAction="#onCopyBin" styleClass="btn-secondary"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="十六进制:" styleClass="tool-label"/>
-        <TextField fx:id="hexOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <TextField fx:id="hexOutput" HBox.hgrow="ALWAYS" editable="false"/>
         <Button text="复制" onAction="#onCopyHex" styleClass="btn-secondary"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="反向解析:" styleClass="tool-label"/>
-        <TextField fx:id="reverseOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <TextField fx:id="reverseOutput" HBox.hgrow="ALWAYS" editable="false"/>
         <Button text="复制" onAction="#onCopyReverse" styleClass="btn-secondary"/>
     </HBox>
 </VBox>

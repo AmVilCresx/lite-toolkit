@@ -1,12 +1,15 @@
 package com.toolkit.app.controller;
 
 import com.toolkit.app.util.FontAwesome;
-import javafx.animation.FadeTransition;
+import com.toolkit.app.util.UserPreferences;
+import javafx.animation.*;
+import javafx.beans.value.ChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
@@ -37,20 +40,47 @@ public class MainController {
         initNavTree();
         initToolMap();
         loadPreferences();
-        applyTheme();
+
+        themeToggle.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                applyTheme();
+            }
+        });
 
         navTree.setCellFactory(tv -> new TreeCell<String>() {
+            private ChangeListener<Boolean> expandListener;
+
             {
+                String fontSize = UserPreferences.get("lite-toolkit.fontsize", "14");
+                setStyle("-fx-font-size: " + fontSize + "px;");
+
                 treeItemProperty().addListener((obs, oldItem, newItem) -> {
-                    if (newItem != null && newItem.isExpanded() && !newItem.isLeaf()) {
-                        FadeTransition ft = new FadeTransition(Duration.millis(250), this);
-                        ft.setFromValue(0.4);
-                        ft.setToValue(1.0);
-                        ft.play();
+                    if (expandListener != null && oldItem != null) {
+                        oldItem.expandedProperty().removeListener(expandListener);
+                        expandListener = null;
+                    }
+                    if (newItem != null && !newItem.isLeaf()) {
+                        expandListener = (expObs, wasExpanded, isNowExpanded) -> {
+                            if (isNowExpanded && getTreeItem() == newItem) {
+                                setScaleX(0.85);
+                                setScaleY(0.85);
+                                setOpacity(0.5);
+
+                                ScaleTransition scale = new ScaleTransition(Duration.millis(300), this);
+                                scale.setToX(1.0);
+                                scale.setToY(1.0);
+                                scale.setInterpolator(Interpolator.EASE_OUT);
+
+                                FadeTransition fade = new FadeTransition(Duration.millis(250), this);
+                                fade.setToValue(1.0);
+                                fade.setInterpolator(Interpolator.EASE_OUT);
+
+                                new ParallelTransition(scale, fade).play();
+                            }
+                        };
+                        newItem.expandedProperty().addListener(expandListener);
                     }
                 });
-                String fontSize = System.getProperty("lite-toolkit.fontsize", "14");
-                setStyle("-fx-font-size: " + fontSize + "px;");
             }
 
             @Override
@@ -67,7 +97,7 @@ public class MainController {
                     } else {
                         setGraphic(null);
                     }
-                    String fontSize = System.getProperty("lite-toolkit.fontsize", "14");
+                    String fontSize = UserPreferences.get("lite-toolkit.fontsize", "14");
                     setStyle("-fx-font-size: " + fontSize + "px;");
                 }
             }
@@ -79,13 +109,13 @@ public class MainController {
     }
 
     private void loadPreferences() {
-        isDarkTheme = "dark".equals(System.getProperty("lite-toolkit.theme", "light"));
+        isDarkTheme = "dark".equals(UserPreferences.get("lite-toolkit.theme", "light"));
     }
 
     @FXML
     public void onToggleTheme() {
         isDarkTheme = !isDarkTheme;
-        System.setProperty("lite-toolkit.theme", isDarkTheme ? "dark" : "light");
+        UserPreferences.put("lite-toolkit.theme", isDarkTheme ? "dark" : "light");
         applyTheme();
     }
 
@@ -99,9 +129,10 @@ public class MainController {
 
             Stage dialog = new Stage();
             dialog.setTitle("设置");
+            dialog.getIcons().add(new Image("/icon/setting.png"));
             dialog.initOwner(settingsBtn.getScene().getWindow());
             dialog.initModality(Modality.APPLICATION_MODAL);
-            dialog.setScene(new Scene(root, 420, 420));
+            dialog.setScene(new Scene(root, 460, 520));
             dialog.setResizable(false);
             dialog.showAndWait();
             refreshTheme();
@@ -123,9 +154,9 @@ public class MainController {
         FontAwesome.load();
         themeToggle.setText(isDarkTheme ? FontAwesome.MOON : FontAwesome.SUN);
         themeToggle.setFont(FontAwesome.font());
-        String accent = System.getProperty("lite-toolkit.accent", "#1a73e8");
+        String accent = UserPreferences.get("lite-toolkit.accent", "#1a73e8");
         scene.getRoot().setStyle("-fx-accent: " + accent + ";");
-        String fontSize = System.getProperty("lite-toolkit.fontsize", "14");
+        String fontSize = UserPreferences.get("lite-toolkit.fontsize", "14");
         navTree.lookupAll(".tree-cell").forEach(c -> c.setStyle("-fx-font-size: " + fontSize + "px;"));
     }
 
@@ -142,6 +173,7 @@ public class MainController {
         addItem(root, "\u231A", "#795548", "时间工具", "时间戳转换", "Cron 解析");
         addItem(root, "\u21C5", "#607D8B", "转换工具", "进制转换", "颜色转换");
         addItem(root, "\u260E", "#E91E63", "网络工具", "IP 工具", "URL 解析");
+        addItem(root, "\u270E", "#00897B", "代码工具", "Java 代码运行");
 
         navTree.setRoot(root);
         navTree.setShowRoot(false);
@@ -185,6 +217,7 @@ public class MainController {
         toolFxmlMap.put("颜色转换", "/fxml/convert/color.fxml");
         toolFxmlMap.put("IP 工具", "/fxml/network/ip.fxml");
         toolFxmlMap.put("URL 解析", "/fxml/network/url_parse.fxml");
+        toolFxmlMap.put("Java 代码运行", "/fxml/tool/java_runner.fxml");
     }
 
     private void loadTool(String key) {

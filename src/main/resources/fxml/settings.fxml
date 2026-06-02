@@ -6,7 +6,7 @@
 <StackPane xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.toolkit.app.controller.SettingsController"
            fx:id="root">
-    <VBox prefWidth="420" prefHeight="420" spacing="16" styleClass="settings-dialog">
+    <VBox prefWidth="460" prefHeight="520" spacing="14" styleClass="settings-dialog">
         <padding>
             <Insets top="25" right="25" bottom="25" left="25"/>
         </padding>
@@ -20,13 +20,26 @@
             <Button text="深色" fx:id="darkBtn" onAction="#onDarkTheme" styleClass="theme-btn"/>
         </HBox>
 
-        <Label text="主题�? styleClass="settings-label"/>
+        <Label text="主题色" styleClass="settings-label"/>
         <HBox spacing="8" alignment="CENTER_LEFT" fx:id="colorBox"/>
 
         <Label text="菜单字号" styleClass="settings-label"/>
         <HBox spacing="10" alignment="CENTER_LEFT">
-            <Slider fx:id="fontSizeSlider" min="12" max="20" value="14" showTickLabels="true" showTickMarks="true" blockIncrement="1" prefWidth="280"/>
+            <Slider fx:id="fontSizeSlider" min="12" max="20" value="14" showTickLabels="true" showTickMarks="true" blockIncrement="1" prefWidth="320"/>
             <Label fx:id="fontSizeLabel" text="14px"/>
+        </HBox>
+
+        <Separator/>
+
+        <Label text="配置目录" styleClass="settings-label"/>
+        <Label text="存放 user.properties 的目录；切换后会同步写入新旧两个位置，重启生效。" styleClass="settings-hint" wrapText="true"/>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <TextField fx:id="configDirField" promptText="例如 D:\LiteToolkit\config" HBox.hgrow="ALWAYS"/>
+            <Button text="浏览..." onAction="#onBrowseConfigDir" styleClass="btn-secondary"/>
+        </HBox>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button text="应用" onAction="#onApplyConfigDir" styleClass="btn-primary"/>
+            <Button text="恢复默认" onAction="#onResetConfigDir" styleClass="btn-secondary"/>
         </HBox>
 
         <Separator/>

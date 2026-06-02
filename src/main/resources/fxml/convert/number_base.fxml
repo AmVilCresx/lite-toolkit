@@ -10,7 +10,7 @@
 
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="输入:" styleClass="tool-label"/>
-        <TextField fx:id="inputField" HBox.hgrow="ALWAYS" promptText="输入数�?.." styleClass="text-field"/>
+        <TextField fx:id="inputField" HBox.hgrow="ALWAYS" promptText="输入数字..."/>
     </HBox>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
@@ -24,19 +24,19 @@
 
     <Label text="转换结果" styleClass="section-title"/>
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="二进�?" styleClass="tool-label"/>
-        <TextField fx:id="binOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <Label text="二进制:" styleClass="tool-label"/>
+        <TextField fx:id="binOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="八进�?" styleClass="tool-label"/>
-        <TextField fx:id="octOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <Label text="八进制:" styleClass="tool-label"/>
+        <TextField fx:id="octOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="十进�?" styleClass="tool-label"/>
-        <TextField fx:id="decOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <Label text="十进制:" styleClass="tool-label"/>
+        <TextField fx:id="decOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="十六进制:" styleClass="tool-label"/>
-        <TextField fx:id="hexOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <TextField fx:id="hexOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
 </VBox>

@@ -1,5 +1,6 @@
 # Maven 构建输出
 target/
+dependency-reduced-pom.xml
 
 # 日志文件
 logs/
@@ -29,4 +30,10 @@ Thumbs.db
 *.tmp
 *.bak
 
-.git/*
+# Maven 设置（含凭证，勿提交）
+settings.xml
+
+# 本地仓库
+.mvn/
+
+*.exe

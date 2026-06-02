@@ -14,35 +14,35 @@
     </HBox>
 
     <Label text="输入URL" styleClass="input-label"/>
-    <TextArea fx:id="inputArea" prefHeight="80" wrapText="true" promptText="请输入URL，例�? https://example.com:8080/path?name=value#fragment" styleClass="text-area"/>
+    <TextArea fx:id="inputArea" prefHeight="80" wrapText="true" promptText="请输入URL，例如: https://example.com:8080/path?name=value#fragment"/>
 
     <Label text="解析结果" styleClass="output-label"/>
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="协议:" styleClass="tool-label" prefWidth="60"/>
-        <TextField fx:id="schemeOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <TextField fx:id="schemeOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="主机:" styleClass="tool-label" prefWidth="60"/>
-        <TextField fx:id="hostOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <TextField fx:id="hostOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="端口:" styleClass="tool-label" prefWidth="60"/>
-        <TextField fx:id="portOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <TextField fx:id="portOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="路径:" styleClass="tool-label" prefWidth="60"/>
-        <TextField fx:id="pathOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <TextField fx:id="pathOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="参数:" styleClass="tool-label" prefWidth="60"/>
-        <TextField fx:id="queryOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <TextField fx:id="queryOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="片段:" styleClass="tool-label" prefWidth="60"/>
-        <TextField fx:id="fragmentOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <TextField fx:id="fragmentOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="完整URL:" styleClass="tool-label" prefWidth="60"/>
-        <TextField fx:id="fullUrlOutput" HBox.hgrow="ALWAYS" editable="false" styleClass="text-field"/>
+        <TextField fx:id="fullUrlOutput" HBox.hgrow="ALWAYS" editable="false"/>
     </HBox>
 </VBox>

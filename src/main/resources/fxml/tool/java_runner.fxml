@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import org.fxmisc.richtext.CodeArea?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.toolkit.app.controller.tool.JavaRunnerController"
+      styleClass="tool-card" spacing="10">
+
+    <Label text="Java 代码运行" styleClass="tool-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="运行" onAction="#onRun" styleClass="btn-primary"/>
+        <Button text="清空" onAction="#onClear" styleClass="btn-danger"/>
+    </HBox>
+
+    <Label text="代码输入" styleClass="input-label"/>
+    <CodeArea fx:id="inputArea" prefHeight="300" VBox.vgrow="ALWAYS"/>
+
+    <Label text="运行结果" styleClass="output-label"/>
+    <TextArea fx:id="outputArea" prefHeight="200" wrapText="true" editable="false"
+              promptText="运行结果将显示在这里..."/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="复制结果" onAction="#onCopy" styleClass="btn-secondary"/>
+    </HBox>
+</VBox>
