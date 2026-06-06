@@ -8,7 +8,7 @@
             styleClass="root-pane">
 
     <left>
-        <VBox prefWidth="220" styleClass="nav-sidebar">
+        <VBox prefWidth="240" styleClass="nav-sidebar" spacing="6">
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
@@ -17,6 +17,7 @@
                 <Button fx:id="themeToggle" text="&#xf185;" onAction="#onToggleTheme" styleClass="theme-toggle"/>
             </HBox>
             <Separator/>
+            <TextField fx:id="searchField" promptText="Search tools..." styleClass="search-field"/>
             <TreeView fx:id="navTree" VBox.vgrow="ALWAYS" styleClass="nav-tree"/>
             <Separator/>
             <HBox alignment="CENTER_LEFT" spacing="8" styleClass="settings-bar">

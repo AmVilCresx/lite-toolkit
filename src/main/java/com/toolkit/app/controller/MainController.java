@@ -31,14 +31,17 @@ public class MainController {
     @FXML private Label statusLabel;
     @FXML private Button themeToggle;
     @FXML private Button settingsBtn;
+    @FXML private TextField searchField;
 
     private final Map<String, String> toolFxmlMap = new HashMap<>();
     private boolean isDarkTheme = false;
+    private TreeItem<String> originalRoot;
 
     @FXML
     public void initialize() {
         initNavTree();
         initToolMap();
+        initSearchFilter();
         loadPreferences();
 
         themeToggle.sceneProperty().addListener((obs, oldScene, newScene) -> {
@@ -176,6 +179,7 @@ public class MainController {
         addItem(root, "\u270E", "#00897B", "代码工具", "Java 代码运行");
 
         navTree.setRoot(root);
+        originalRoot = root;
         navTree.setShowRoot(false);
     }
 
@@ -220,6 +224,47 @@ public class MainController {
         toolFxmlMap.put("Java 代码运行", "/fxml/tool/java_runner.fxml");
     }
 
+    private void initSearchFilter() {
+        searchField.textProperty().addListener((obs, oldVal, newVal) -> filterNavTree(newVal));
+    }
+
+    private void filterNavTree(String query) {
+        if (query == null || query.isBlank()) {
+            navTree.setRoot(originalRoot);
+            originalRoot.setExpanded(true);
+            navTree.setShowRoot(false);
+            return;
+        }
+
+        String lowerQuery = query.toLowerCase();
+        TreeItem<String> filteredRoot = new TreeItem<>();
+        filteredRoot.setExpanded(true);
+
+        for (TreeItem<String> category : originalRoot.getChildren()) {
+            TreeItem<String> filteredCategory = null;
+            for (TreeItem<String> leaf : category.getChildren()) {
+                if (leaf.getValue().toLowerCase().contains(lowerQuery)) {
+                    if (filteredCategory == null) {
+                        filteredCategory = new TreeItem<>(category.getValue());
+                        filteredCategory.setGraphic(category.getGraphic());
+                        filteredCategory.setExpanded(true);
+                    }
+                    filteredCategory.getChildren().add(new TreeItem<>(leaf.getValue()));
+                }
+            }
+            if (filteredCategory != null) {
+                filteredRoot.getChildren().add(filteredCategory);
+            }
+        }
+
+        navTree.setRoot(filteredRoot);
+        navTree.setShowRoot(false);
+
+        // Auto-expand single category
+        if (filteredRoot.getChildren().size() == 1) {
+            filteredRoot.getChildren().get(0).setExpanded(true);
+        }
+    }
     private void loadTool(String key) {
         String fxml = toolFxmlMap.get(key);
         if (fxml == null) return;
